@@ -1,88 +1,135 @@
-# RideBooking
+RideBooking or RideCalculating :-
 
-A simple ride-planning web app with user authentication and an interactive map.
+-> This is a full-stack ride booking and planning app.
+Users can log in, choose pickup and drop locations, and see distance and time on a map.
 
-## What it does
+Features :-
+-> User can register and login using email and password
+-> After login, user gets access to the main page
+-> Map is shown using Leaflet
+User can:
+    -> Click on map to select location
+    -> Or type address (auto suggestions available)
+-> Distance is calculated using Haversine formula
+-> Travel time is also estimated
+-> Ride history is saved and shown in sidebar
 
-- Register / login with email and password
-- After login, shows a map (Leaflet + OpenStreetMap, no API key needed)
-- Type an address or click directly on the map to set pickup and drop locations
-- Calculates straight-line distance (Haversine formula) and estimated travel time
+Distance Calculation (Haversine Formula)
 
-## Stack
+-> In this project, distance between pickup and drop locations is calculated using the Haversine formula.
 
-| Layer    | Tech                              |
-|----------|-----------------------------------|
-| Frontend | React 19, React Router v6, Leaflet |
-| Backend  | Go, Gorilla Mux, gorilla/handlers |
-| Database | PostgreSQL                        |
-| Auth     | bcrypt passwords + server sessions |
+----------formula---------
 
----
+Simple Explanation :-
 
-## Setup
+-> Earth is round, not flat
+-> So we cannot use normal straight-line distance
+-> This formula calculates the shortest distance between two points on Earth
 
-### 1. Database
+? What we use in code ?
+Latitude and Longitude of pickup location
+Latitude and Longitude of drop location
+Earth radius ≈ 6371 km
 
-Make sure PostgreSQL is running, then create the database:
+? Why I used this ?
+Gives accurate distance for real-world locations
+Useful for ride booking apps, maps, delivery apps
 
-```bash
-psql -U postgres -c "CREATE DATABASE authdb;"
-```
+Tech Stack :=
 
-The app creates the `users` and `sessions` tables automatically on first run.
+Frontend:=
 
-### 2. Backend
+->React
+->React Router
+->Leaflet (for map)
 
-```bash
-cd backend
-go mod tidy
-go run main.go
-```
+Backend:-
 
-Server starts on `http://localhost:8080`.
+-> Go (Golang)
 
-### 3. Frontend
+Database :-
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+-> PostgreSQL
 
-App starts on `http://localhost:5173`.  
-Open that URL in your browser and you're good to go.
+Authentication :-
 
----
+-> Password encrypted using bcrypt
+-> Session token used for login
 
-## Project structure
+================Setup================
 
-```
+1. Database
+
+Step 1: Create Database
+Open terminal and run : psql -U postgres -c "CREATE DATABASE authdb;"
+or 
+open pgAdmin to create manually
+Tables will be created automatically when backend starts.
+table :-
+Tables (users, sessions, rides) are created automatically on first run.
+
+2. Backend
+Step 2: Run Backend
+
+open vscode teriminal cd project file and run main go file.
+comment :
+   1.cd backend
+   2.go mod tidy
+   3.go run main.go
+Backend will run on:http://localhost:8080
+Server starts on http://localhost:8080
+
+3. Frontend
+Step 3: Run Frontend
+comment :
+   1.cd frontend
+   2.npm install
+   3.npm run dev
+Frontend will run on:http://localhost:5173
+App starts on http://localhost:5173
+
+
+ Project structure
+
 rideBooking/
 ├── backend/
-│   ├── database/
-│   │   └── db.go          # DB init, table creation
+│   ├── database/db.go          # DB init + table creation
 │   ├── models/
-│   │   └── user.go        # User + session CRUD, bcrypt helpers
-│   └── main.go            # HTTP routes, auth middleware
+│   │   ├── user.go             # User + session CRUD, bcrypt helpers
+│   │   └── ride.go             # Ride save + fetch
+│   └── main.go                 # Routes, auth middleware
 └── frontend/
     └── src/
-        ├── App.jsx                          # Routes + PrivateRoute guard
-        ├── main.jsx                         # Entry point, BrowserRouter
+        ├── App.jsx             # Routes + PrivateRoute guard
+        ├── main.jsx            # Entry point, BrowserRouter
+        ├── services/
+        │   └── api.js          # All fetch calls in one place
         └── components/
             ├── LoginSignup/
-            │   ├── Loginsignup.jsx          # Register + login form, API calls
+            │   ├── Loginsignup.jsx   # Register + login form
             │   └── Loginsignup.css
             └── homepage/
-                ├── Home.jsx                 # Map, geocoding, distance calc
+                ├── Home.jsx          # Map, geocoding, history
                 └── Home.css
-```
 
-## API endpoints
 
-| Method | Path            | Auth required | Description              |
-|--------|-----------------|---------------|--------------------------|
-| POST   | /api/register   | No            | Create account           |
-| POST   | /api/login      | No            | Login, returns token     |
-| POST   | /api/logout     | Yes (Bearer)  | Invalidate session token |
-| GET    | /api/health     | No            | Server health check      |
+============================API=================================
+
+| Method | Path          | Auth | Description                  |
+|--------|---------------|------|------------------------------|
+| POST   | /api/register | No   | Create account               |
+| POST   | /api/login    | No   | Login — returns session token|
+| POST   | /api/logout   | Yes  | Invalidate token             |
+| POST   | /api/rides    | Yes  | Save a ride                  |
+| GET    | /api/rides    | Yes  | Get last 20 rides for user   |
+| GET    | /api/health   | No   | Server health check          |
+
+
+Final Note :-
+
+This project is good for learning:
+
+-> Full stack development
+-> API creation in Go
+-> React frontend with routing
+-> Working with maps and real data
