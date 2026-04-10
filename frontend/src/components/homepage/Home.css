@@ -1,0 +1,213 @@
+.home-wrapper {
+  display: flex;
+  height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+/* ── SIDE PANEL ── */
+
+.side-panel {
+  width: 360px;
+  flex-shrink: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 24px;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.panel-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-greeting h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 4px;
+}
+
+.panel-greeting p {
+  font-size: 14px;
+  color: #718096;
+  margin: 0;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a2e;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-row input:focus {
+  border-color: #667eea;
+}
+
+.pin-btn {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.pin-btn:hover {
+  background: #f7f8ff;
+  border-color: #667eea;
+}
+
+.pin-btn.active {
+  background: #667eea;
+  border-color: #667eea;
+}
+
+.map-hint {
+  font-size: 12px;
+  color: #667eea;
+  background: #f0f1ff;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin: 0;
+}
+
+.field-error {
+  font-size: 13px;
+  color: #e53e3e;
+  margin: 0;
+}
+
+.calc-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.calc-btn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.calc-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── RESULT CARD ── */
+
+.result-card {
+  background: #f8f9ff;
+  border: 1.5px solid #e0e4ff;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 4px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.result-icon {
+  font-size: 22px;
+}
+
+.result-label {
+  font-size: 11px;
+  color: #718096;
+  margin: 0 0 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.result-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.result-divider {
+  height: 1px;
+  background: #e0e4ff;
+  margin: 14px 0;
+}
+
+.result-note {
+  font-size: 11px;
+  color: #a0aec0;
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+/* ── LOGOUT ── */
+
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: #a0aec0;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.logout-btn:hover {
+  color: #e53e3e;
+  border-color: #e53e3e;
+}
+
+/* ── MAP AREA ── */
+
+.map-area {
+  flex: 1;
+  height: 100%;
+}
