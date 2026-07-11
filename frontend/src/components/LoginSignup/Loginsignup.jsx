@@ -5,7 +5,7 @@ import emailIcon from '../assets/email.png'
 import passwordIcon from '../assets/password.png'
 import './Loginsignup.css'
 
-const API = 'http://localhost:8080/api'
+const API = 'https://ridebookingone.onrender.com/api'
 
 export default function LoginSignup() {
   const navigate = useNavigate()
