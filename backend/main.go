@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"simple-auth-backend/database"
 	"simple-auth-backend/models"
 	"strings"
@@ -16,8 +17,16 @@ import (
 func enableCORS(router *mux.Router) http.Handler {
 	headers := handlers.AllowedHeaders([]string{"X-Requested-With", "Content-Type", "Authorization"})
 	methods := handlers.AllowedMethods([]string{"GET", "POST", "PUT", "DELETE", "OPTIONS"})
-	// Vite dev server runs on 5173 by default
-	origins := handlers.AllowedOrigins([]string{"http://localhost:5173", "http://localhost:3000"})
+
+	// Always allow local dev origins
+	allowedOrigins := []string{"http://localhost:5173", "http://localhost:3000"}
+
+	// Add deployed frontend URL from env var (set this on Render)
+	if frontendURL := os.Getenv("FRONTEND_URL"); frontendURL != "" {
+		allowedOrigins = append(allowedOrigins, frontendURL)
+	}
+
+	origins := handlers.AllowedOrigins(allowedOrigins)
 	return handlers.CORS(headers, methods, origins)(router)
 }
 
@@ -148,14 +157,19 @@ func main() {
 	// Protected routes — require a valid session token
 	router.HandleFunc("/api/logout", authMiddleware(logoutHandler)).Methods("POST", "OPTIONS")
 
-	port := ":8080"
-	fmt.Printf("\n🚀 Server starting on http://localhost%s\n", port)
+	// Render sets PORT automatically; fall back to 8080 for local dev
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+
+	fmt.Printf("\n🚀 Server starting on port %s\n", port)
 	fmt.Println("📝 Available endpoints:")
-	fmt.Println("   POST http://localhost:8080/api/register")
-	fmt.Println("   POST http://localhost:8080/api/login")
-	fmt.Println("   POST http://localhost:8080/api/logout  (auth required)")
-	fmt.Println("   GET  http://localhost:8080/api/health")
+	fmt.Println("   POST /api/register")
+	fmt.Println("   POST /api/login")
+	fmt.Println("   POST /api/logout  (auth required)")
+	fmt.Println("   GET  /api/health")
 	fmt.Println("\n⚠️  Press Ctrl+C to stop\n")
 
-	log.Fatal(http.ListenAndServe(port, enableCORS(router)))
+	log.Fatal(http.ListenAndServe(":"+port, enableCORS(router)))
 }
