@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"os"
 
 	_ "github.com/lib/pq"
 )
@@ -11,18 +12,19 @@ import (
 var DB *sql.DB
 
 func InitDB() {
-	connStr := "user=postgres password=san@123 dbname=authdb sslmode=disable"
+	connStr := os.Getenv("DATABASE_URL")
+	if connStr == "" {
+		log.Fatal("DATABASE_URL environment variable is not set")
+	}
 
 	var err error
 	DB, err = sql.Open("postgres", connStr)
 	if err != nil {
 		log.Fatal("Error opening database: ", err)
 	}
-
 	if err = DB.Ping(); err != nil {
 		log.Fatal("Error connecting to database: ", err)
 	}
-
 	fmt.Println("✅ Successfully connected to PostgreSQL!")
 	createTables()
 }
