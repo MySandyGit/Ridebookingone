@@ -22,12 +22,25 @@ func enableCORS(router *mux.Router) http.Handler {
 	allowedOrigins := []string{"http://localhost:5173", "http://localhost:3000"}
 
 	// Add deployed frontend URL from env var (set this on Render)
-	if frontendURL := os.Getenv("FRONTEND_URL"); frontendURL != "" {
+	frontendURL := os.Getenv("FRONTEND_URL")
+	if frontendURL != "" {
 		allowedOrigins = append(allowedOrigins, frontendURL)
 	}
 
+	// TEMPORARY DEBUG LOGGING — remove once CORS is confirmed working
+	fmt.Printf("🔍 CORS DEBUG: FRONTEND_URL env var = %q\n", frontendURL)
+	fmt.Printf("🔍 CORS DEBUG: allowedOrigins = %v\n", allowedOrigins)
+
 	origins := handlers.AllowedOrigins(allowedOrigins)
-	return handlers.CORS(headers, methods, origins)(router)
+
+	corsHandler := handlers.CORS(headers, methods, origins)(router)
+
+	// Wrap again to log every incoming request's Origin header
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		fmt.Printf("🔍 CORS DEBUG: incoming request Origin header = %q, path = %s, method = %s\n",
+			r.Header.Get("Origin"), r.URL.Path, r.Method)
+		corsHandler.ServeHTTP(w, r)
+	})
 }
 
 // authMiddleware checks for a valid session token in the Authorization header
